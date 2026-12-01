@@ -1,0 +1,26 @@
+{
+  "added_on": "2026-12-01",
+  "kind": "user-provided AI-assisted study notes; not official instructor handouts",
+  "standalone_license_statement_in_pdfs": false,
+  "files": [
+    {
+      "file": "SC26_GPU_Debugging_Profiling_Cheatsheet.pdf",
+      "bytes": 576926,
+      "pages": 2,
+      "sha256": "82c9fcfa7b8048b9208cfcde7b66d61d5d26d0d406314622bfe314dd23a80f4a",
+      "language": "zh-CN with English commands",
+      "copied_without_modification": true,
+      "embedded_content_credentials": "preserved"
+    },
+    {
+      "file": "UCX_Debugging_Cheatsheet_SC26.pdf",
+      "bytes": 499598,
+      "pages": 1,
+      "sha256": "d6d18787d3c87b16dd22568cf92292f380507e1862ce0ce8ed81a818d2f58632",
+      "language": "zh-CN with English commands",
+      "copied_without_modification": true,
+      "embedded_content_credentials": "preserved"
+    }
+  ],
+  "pdf_command_examples_executed_during_archiving": false
+}
