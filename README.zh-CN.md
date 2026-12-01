@@ -10,7 +10,7 @@
 
 ## 调试与性能分析速查
 
-[打开速查资料索引](docs/cheatsheets/README.md)，查阅 CUDA 调试、GPU 性能分析与 UCX 通信诊断笔记。两份 PDF 为中文笔记与英文命令，索引提供英中日三种语言。
+[打开速查资料索引](docs/cheatsheets/README.md)，查阅 CUDA 调试、GPU 性能分析与 UCX 通信诊断笔记。两种速查表均有中英日 PDF，来源说明与共用命令示例完整保留。
 
 ## 研究检查点 — 2026-11-16
 

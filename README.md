@@ -10,7 +10,7 @@ Repository with talks and exercises of our Efficient GPU Programming for Exascal
 
 ## Debugging and profiling quick references
 
-[Open the cheatsheet index](docs/cheatsheets/README.en.md) for CUDA debugging, GPU profiling and UCX communication diagnostics. The two PDFs contain Chinese study notes with English commands; the index is available in English, Simplified Chinese and Japanese.
+[Open the cheatsheet index](docs/cheatsheets/README.en.md) for CUDA debugging, GPU profiling and UCX communication diagnostics. Both guides are available as Chinese, English and Japanese PDFs, with sources and shared command examples preserved.
 
 ## Research checkpoint — 16 November 2026
 
