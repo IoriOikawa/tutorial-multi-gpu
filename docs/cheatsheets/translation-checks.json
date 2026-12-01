@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-01",
+  "languages": [
+    "en",
+    "ja"
+  ],
+  "translated_pdf_count": 4,
+  "translated_pages": 6,
+  "original_chinese_files_unchanged": true,
+  "semantic_review": "independent review: all original sections, source credits and limitations covered",
+  "extracted_translated_text_elements_checked": 232,
+  "shared_noncomment_code_lines_checked": 156,
+  "visual_review": "all six translated pages rendered with Poppler and individually inspected",
+  "japanese_fonts_embedded": [
+    "BIZ UDGothic regular",
+    "BIZ UDGothic bold"
+  ],
+  "japanese_text_extraction": "verified with pypdf and Poppler; no null or replacement characters",
+  "historical_observations_preserved": [
+    "0.4805 s / 76.36%",
+    "0.4041 s / 90.82%",
+    "15.9%"
+  ],
+  "editorial_addition": "profiling-page source note identifies historical observations and separate later research validation",
+  "layout": [
+    {
+      "file": "SC26_GPU_Debugging_Profiling_Cheatsheet.en.pdf",
+      "page": 1,
+      "body_pt": 7.824,
+      "min_code_pt": 6.864,
+      "spare_vertical_pt": 1.95
+    },
+    {
+      "file": "SC26_GPU_Debugging_Profiling_Cheatsheet.en.pdf",
+      "page": 2,
+      "body_pt": 7.824,
+      "min_code_pt": 6.864,
+      "spare_vertical_pt": 7.84
+    },
+    {
+      "file": "UCX_Debugging_Cheatsheet_SC26.en.pdf",
+      "page": 1,
+      "body_pt": 8.15,
+      "min_code_pt": 7.15,
+      "spare_vertical_pt": 99.381
+    },
+    {
+      "file": "SC26_GPU_Debugging_Profiling_Cheatsheet.ja.pdf",
+      "page": 1,
+      "body_pt": 7.824,
+      "min_code_pt": 6.864,
+      "spare_vertical_pt": 2.813
+    },
+    {
+      "file": "SC26_GPU_Debugging_Profiling_Cheatsheet.ja.pdf",
+      "page": 2,
+      "body_pt": 7.661,
+      "min_code_pt": 6.721,
+      "spare_vertical_pt": 11.182
+    },
+    {
+      "file": "UCX_Debugging_Cheatsheet_SC26.ja.pdf",
+      "page": 1,
+      "body_pt": 8.15,
+      "min_code_pt": 7.15,
+      "spare_vertical_pt": 90.216
+    }
+  ],
+  "checks_are_not": "a fresh GPU experiment, current tool-syntax validation, or instructor endorsement",
+  "pdf_command_examples_executed": false,
+  "fresh_process_rebuild": "all four translated PDFs byte-identical"
+}

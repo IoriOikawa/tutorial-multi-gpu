@@ -1,0 +1,23 @@
+{
+  "debug_tools": "which compute-sanitizer cuda-gdb nsys ncu\nsrun -n 1 ./jacobi -nx 256 -ny 256 -niter 10",
+  "memcheck": "srun -n 4 compute-sanitizer \\\n  --tool memcheck --leak-check full \\\n  --log-file jacobi.%q{SLURM_PROCID}.log \\\n  --save jacobi.%q{SLURM_PROCID}.compute-sanitizer \\\n  ./jacobi -nx 256 -ny 256 -niter 10",
+  "memcheck_error": "Invalid __global__ write of size 4 bytes\njacobi_kernels.cu:60:initialize_boundaries\nthread (1,0,0) in block (32,0,0)\nAddress ... is out of bounds",
+  "cuda_gdb": "# On a GPU compute node\ncuda-gdb --args ./jacobi -nx 256 -ny 256 -niter 10\n# At the (cuda-gdb) prompt:\nset cuda api_failures stop\nset cuda break_on_launch application\nrun\nbt\ninfo cuda kernels\ninfo cuda threads\ncuda block 0 thread 10\nprint threadIdx.x\nnext\ncontinue",
+  "attach_rank": "CUDA_DEVICE_WAITS_ON_EXCEPTION=1 \\\n  srun -n 4 ./jacobi -niter 10\n# Another terminal, on the failing compute node:\nsrun -n 1 --overlap -w NODE \\\n  --jobid JOBID --pty bash -i\ncuda-gdb --pid PID",
+  "core_dump": "CUDA_ENABLE_COREDUMP_ON_EXCEPTION=1 \\\n  srun -n 4 ./jacobi -niter 10\n# Keep the executable and debug symbols\ncuda-gdb ./jacobi\n# At the (cuda-gdb) prompt:\ntarget cudacore CORE.nvcudmp\nbt",
+  "nsys_profile": "srun -n 4 nsys profile --stats=true \\\n  --trace=cuda,nvtx,mpi \\\n  -o jacobi.%q{SLURM_PROCID} \\\n  ./jacobi -niter 10",
+  "nsys_stats": "nsys stats jacobi.0.nsys-rep",
+  "nvtx": "// Existing instrumentation\nPUSH_RANGE(\"Jacobi solve\", 0)\n// iterations; nested MPI and norm ranges\nPOP_RANGE",
+  "nvtx_capture": "srun -n 4 nsys profile \\\n  --trace=cuda,nvtx,mpi \\\n  --capture-range=nvtx \\\n  --nvtx-capture=\"Jacobi solve\" \\\n  --env-var=NSYS_NVTX_PROFILER_REGISTER_ONLY=0 \\\n  --kill none -o solve.%q{SLURM_PROCID} \\\n  ./jacobi -niter 10",
+  "gpu_metrics": "# Requires device support and permissions\nnsys profile --gpu-metrics-devices=0 \\\n  --cuda-memory-usage=true ./jacobi -niter 10",
+  "ncu_profile": "srun -n 1 ncu --set basic \\\n  --kernel-name regex:jacobi_kernel \\\n  --launch-count 1 -o jacobi_kernel \\\n  ./jacobi -nx 2048 -ny 2048 -niter 10",
+  "versions": "nsys --version\nncu --version\ncompute-sanitizer --version\ncuda-gdb --version",
+  "ucx_inspect": "ucx_info -v\nucx_info -d | grep -i cuda\nucx_info -caf | grep -B9 UCX_RNDV_SCHEME\nnvidia-smi topo -m\nompi_info | grep -i ucx",
+  "ucx_log": "export UCX_LOG_LEVEL=data\nexport UCX_LOG_FILE=log-%h-%p\n# Run the MPI job, then:\ngrep -E 'ep_cfg|rc_mlx5|cuda' log-*",
+  "ucx_endpoints": "ep_cfg[0]: tag(cuda_copy/cuda);\n           rma(gdr_copy/cuda);\nep_cfg[1]: tag(self/memory\n rc_mlx5/mlx5_1:1 cma/memory\n cuda_copy/cuda);\nep_cfg[2]: tag(rc_mlx5/mlx5_1:1);",
+  "ucx_rndv": "UCX_RNDV_SCHEME=auto\n# alternatives: get_zcopy | put_zcopy",
+  "ucx_transports": "UCX_TLS=all          # default\nUCX_TLS=rc,sm,cuda    # example\n# cuda = cuda_copy,cuda_ipc,gdr_copy",
+  "ucx_device": "# Only if needed; example device name\nUCX_NET_DEVICES=mlx5_1:1",
+  "ucx_staging": "export UCX_TLS=rc,sm,cuda_copy\nexport UCX_IB_GPU_DIRECT_RDMA=no",
+  "ucx_other": "# ParaStation MPI only\nPSP_CUDA_ENFORCE_STAGING=1\n# GPU pointer misdetected / segfault\nUCX_MEMTYPE_CACHE=n"
+}
