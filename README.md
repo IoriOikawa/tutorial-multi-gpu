@@ -8,6 +8,10 @@
 
 Repository with talks and exercises of our Efficient GPU Programming for Exascale tutorial, to be held at [SC26](https://sc26.conference-program.com/presentation/?id=tut120&sess=sess190).
 
+## Debugging and profiling quick references
+
+[Open the cheatsheet index](docs/cheatsheets/README.en.md) for CUDA debugging, GPU profiling and UCX communication diagnostics. The two PDFs contain Chinese study notes with English commands; the index is available in English, Simplified Chinese and Japanese.
+
 ## Research checkpoint — 16 November 2026
 
 Today's follow-up verifies Chapter04's last-row/non-finite fixes (12 positive tests and 3 negative controls) and tests NVSHMEM reference geometry with 64 primary measurements plus 9 extra repetitions. At `nccheck=10`, median reported efficiency changes from 105.5985% to 92.8498% when the reference geometry is matched. Single-row subdomains and same-implementation 1 PE/4 PE scaling remain open.
